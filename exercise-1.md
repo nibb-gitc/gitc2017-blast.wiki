@@ -48,6 +48,15 @@ tblastn の練習
 * query: Ec_dnak.pep.fasta
 * db: buchnera.genome.fasta
 
+## ex 1-5: pairwise alignment by BLAST
+
+pairwise BLASTの練習。
+
+ヒトのミトコンドリアゲノムと、ネアンデルタール人のミトコンドリアゲノムをpairwise alignmentしよう。
+
+* seq1: NC_012920.1_human_mt.fasta [human mitochondria]
+* seq2: NC_011137.1_neanderthal_mt.fast [neanderthal mitochondria]
+
 
 ## ex 4-7: blastn: CRISPR off-target check
 
