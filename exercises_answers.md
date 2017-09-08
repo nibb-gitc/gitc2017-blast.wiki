@@ -36,6 +36,12 @@ makeblastdb -in buchnera.genome.fasta -dbtype nucl -parse_seqids
 tblastn -query Ec_dnak.pep.fasta -db buchnera.genome.fasta
 ```
 
+## ex 1-5: pairwise alignment by BLAST
+
+```
+blastn -query NC_011137.1_neanderthal_mt.fast -subject NC_012920.1_human_mt.fasta 
+```
+
 ## ex 4-7: blastn: CRISPR off-target check
 
 ```
