@@ -42,6 +42,10 @@ tblastn -query Ec_dnak.pep.fasta -db buchnera.genome.fasta
 blastn -query NC_011137.1_neanderthal_mt.fast -subject NC_012920.1_human_mt.fasta 
 ```
 
+***
+
+以下、未編集（Fri Sep  8 18:22:13 JST 2017）
+
 ## ex 4-7: blastn: CRISPR off-target check
 
 ```
