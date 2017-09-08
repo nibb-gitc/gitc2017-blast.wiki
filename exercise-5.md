@@ -30,3 +30,22 @@ start R
 
 <img src="https://github.com/nibb-gitc/gitc2017-blast/raw/master/wiki_images/blast6_to_rplot1.img1.png" width="400">
 
+## ex5-2: Dot plot 2
+
+ex5-1と同じ問題。ex5-1のdot plot描画を発展させ、blast bitscore よって色を変えてプロットするRスクリプトを自動生成する ruby script を書いてみました。
+
+* script: blast6_to_rplot2.rb
+
+```
+blastn -task blastn -subject CpneCWL029.NC_000922.uc.genome.fa \
+      -query CpneGPIC.AE015925.uc.genome.fa -outfmt 6 \
+      > CpneCWL029.vs.CpneGPIC.blast.out.fmt6
+
+ruby blast6_to_rplot2.rb CpneCWL029.vs.CpneGPIC.blast.out.fmt6 \
+      > CpneCWL029.vs.CpneGPIC.blast.out.fmt6.plot.R
+```
+(R)
+```
+> source(“CpneCWL029.vs.CpneGPIC.blast.out.fmt6.plot.R”)
+
+```
