@@ -29,7 +29,7 @@ Q1: BLASTPの結果から、13の酵母に対応する線虫ホモログをそ�
 
 Q2: (option) Q1の結果を文献で確認せよ。http://www.wormbook.org/chapters/www_autophagy/autophagy.html
 
-## ex 4-5: annotate RNA-seq contigs using blastx
+## ex 1-3: annotate RNA-seq contigs using blastx
 
 blastx の練習。
 
