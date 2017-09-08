@@ -60,6 +60,9 @@ pairwise BLASTの練習。
 Q1: How much % identity?
 
 
+***
+以下、未編集 (Fri Sep  8 18:22:13 JST 2017)
+
 ## ex 4-7: blastn: CRISPR off-target check
 
 blastn応用例
