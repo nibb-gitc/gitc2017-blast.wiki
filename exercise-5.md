@@ -14,4 +14,16 @@
 * Seq2: CpneGPIC.AE015925.uc.genome.fa
 
 ```
+# blast search
+blastn -task blastn -subject CpneCWL029.NC_000922.uc.genome.fa -query CpneGPIC.AE015925.uc.genome.fa -outfmt 6 > CpneCWL029.vs.CpneGPIC.blast.out.fmt6
+
+# generate matrix 
+ruby blast6_to_rplot1.rb CpneCWL029.vs.CpneGPIC.blast.out.fmt6 > CpneCWL029.vs.CpneGPIC.blast.out.fmt6.mat
+```
+
+start R
+
+```
+> dat <- read.delim("CpneCWL029.vs.CpneGPIC.blast.out.fmt6.mat")
+> plot(dat, type="l", lwd=2)
 ```
