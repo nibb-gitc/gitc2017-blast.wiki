@@ -57,6 +57,8 @@ pairwise BLASTの練習。
 * seq1: NC_012920.1_human_mt.fasta [human mitochondria]
 * seq2: NC_011137.1_neanderthal_mt.fast [neanderthal mitochondria]
 
+Q1: How much % identity?
+
 
 ## ex 4-7: blastn: CRISPR off-target check
 
