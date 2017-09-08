@@ -21,10 +21,12 @@ blastp -query ScATGgenes.aa.fasta -db Cele.T00019.pep -evalue 10
 
 ```
 
-## ex 4-5: BLASTX: annotating RNA-seq de novo assembled contigs
+## ex 1-3: annotate RNA-seq contigs using blastx
 
 ```
-blastx -db T00030.pep -query Trinity_Mcra_120.fa -outfmt 6 -evalue 1.0e-5 -max_target_seqs 1 
+$ makeblastdb -in dmel-all-translation-r6.13.fasta -dbtype prot -parse_seqids
+$ blastx -db dmel-all-translation-r6.13.fasta -query Trinity_Mcra_120.cdhit.600.fa -outfmt 0 -evalue 1.0e-8 > ex1-3.out.fmt0
+$ blastx -db dmel-all-translation-r6.13.fasta -query Trinity_Mcra_120.cdhit.600.fa -outfmt 6 -evalue 1.0e-8 > ex1-3.out.fmt6
 ```
 
 ## ex 4-6: tblastn: mapping proteins to a genome
