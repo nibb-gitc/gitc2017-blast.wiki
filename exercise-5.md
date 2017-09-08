@@ -27,3 +27,6 @@ start R
 > dat <- read.delim("CpneCWL029.vs.CpneGPIC.blast.out.fmt6.mat")
 > plot(dat, type="l", lwd=2)
 ```
+
+<img src="https://github.com/nibb-gitc/gitc2017-blast/raw/master/wiki_images/blast6_to_rplot1.img1.png" width="400">
+
