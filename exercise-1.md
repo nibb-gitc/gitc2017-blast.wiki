@@ -16,7 +16,7 @@ Q1: 何番染色体にありますか？
 Q2: エクソンはいくつありますか？
 
 
-## ex 1-4: Homolog candidate search using BLASTP
+## ex 1-2: Homolog candidate search using BLASTP
 
 blastp の練習。
 
