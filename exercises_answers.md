@@ -29,9 +29,10 @@ $ blastx -db dmel-all-translation-r6.13.fasta -query Trinity_Mcra_120.cdhit.600.
 $ blastx -db dmel-all-translation-r6.13.fasta -query Trinity_Mcra_120.cdhit.600.fa -outfmt 6 -evalue 1.0e-8 > ex1-3.out.fmt6
 ```
 
-## ex 4-6: tblastn: mapping proteins to a genome
+## ex 1-4: tblastn: mapping proteins to a genome
 
 ```
+makeblastdb -in buchnera.genome.fasta -dbtype nucl -parse_seqids
 tblastn -query Ec_dnak.pep.fasta -db buchnera.genome.fasta
 ```
 
