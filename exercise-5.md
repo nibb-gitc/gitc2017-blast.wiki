@@ -49,3 +49,4 @@ ruby blast6_to_rplot2.rb CpneCWL029.vs.CpneGPIC.blast.out.fmt6 \
 > source(“CpneCWL029.vs.CpneGPIC.blast.out.fmt6.plot.R”)
 
 ```
+<img src="https://github.com/nibb-gitc/gitc2017-blast/raw/master/wiki_images/blast6_to_rplot2.img1.png" width="400">
