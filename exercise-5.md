@@ -51,6 +51,35 @@ ruby blast6_to_rplot2.rb CpneCWL029.vs.CpneGPIC.blast.out.fmt6 \
 ```
 <img src="https://github.com/nibb-gitc/gitc2017-blast/raw/master/wiki_images/blast6_to_rplot2.img1.png" width="400">
 
-## ex5-3
+## ex5-3: dotplot
 
 ex1-8で解析した、buchnera.genome.fasta と、buchnera_Mp.genome.fasta　のアライメントを可視化しよう。
+
+## ex5-4: Kablammo
+
+ex1-2  Homolog candidate search using BLASTP の結果をKablammo で可視化しよう。
+
+XML format で出力し、それをKablammoにアップロード
+
+```
+blastp -query ScATGgenes.aa.fasta -db Cele.T00019.pep –outfmt 5 \
+   > out.xml 
+```
+## ex5-5: sequenceserver
+
+Sequenceserver をインストールし、線虫 C. elegans のタンパク質BLAST database を構築しよう。
+C. elegans タンパク質のアミノ酸配列は、ex1-2 で使った, Cele.T00019.pep
+
+```
+#今回使うMacにはインストール済みなので以下のコマンドは実行する必要はない
+$sudo gem install sequenceserver
+
+# set up blastdb
+$makeblastdb -in Cele.T00019.pep  -dbtype prot –parse_seqids
+
+# start server
+$sequencesever
+```
+Access sequencesever with web browser => http://localhost:4567
+
+ex1-2でコマンドラインで行った解析のうち１〜２つのシーケンスを、sequenceserver上でBLAST検索する。グラフィカルな実行結果を確認する。
