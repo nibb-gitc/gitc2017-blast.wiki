@@ -1,6 +1,6 @@
-# Exercise 7
+# Exercise 
 
-## ex7-1: map cDNA onto genome using exonerate
+## ex8-1: map cDNA onto genome using exonerate
 
 Intron/exon構造を考慮してtranscriptをゲノムにマッピングする。（BLASTでは不可能なdonor/acceptor siteのGU/AGルールを考慮するマッピングソフトウェアが必要）
 Exonerate を使う
@@ -12,7 +12,7 @@ Exonerate を使う
 * program: exonerate
 
 ```
-exonerate --model est2genome --bestn 1 Dmel_nos-PA.nuc.fasta Dmel_genome.3R.fasta
+exonerate --model est2genome --bestn 1 Dmel_nos-PA.nuc.fasta dmel-all-chromosome-r6.13.fasta
 ```
 modelオプションで est2genomeを指定するのがポイント。
 
@@ -138,4 +138,16 @@ vulgar: nos-PA 0 1206 + 3R 19157500 19159322 + 6024 M 472 472 5 0 2 I 0 539 3 0 
 
 例えば、この例では、3R染色体に座乗することがBLASTでわかるので、3Rのみ（もしくはさらにBLASTでヒットした領域近辺のみを抽出）を取得することによって時間短縮をはかることができる。
 
+## ex8-2: map cDNA onto genome using exonerate
 
+キイロショウジョウバエのdoublesex(dsx)遺伝子は性特異的なスプライシングを行う事でよく知られている。以下の２つのトランスクリプトをゲノムにマッピングし、エクソン／イントロン構造を比較せよ。
+
+* file: query: dsx_NM_169202.1.fasta -- male type
+* file: query: dsx_NM_001300291.1.fasta -- female type
+* file: db: dmel-all-chromosome-r6.13.fasta
+* program: exonerate
+
+```
+exonerate --model est2genome --bestn 1 --showtargetgff yes  dsx_NM_169202.1.fasta dmel-all-chromosome-r6.13.fasta
+exonerate --model est2genome --bestn 1 --showtargetgff yes  ddsx_NM_001300291.1.fasta dmel-all-chromosome-r6.13.fasta
+```
