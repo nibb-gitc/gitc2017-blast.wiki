@@ -15,7 +15,14 @@ $blastdbcmd -db mouse_proteins.pep.fasta -entry Q9CPX6
 
 ## ex6-3: retrieve multiple entries
 
+
+
 ## ex6-4: retrieve multiple entries
+
+Prepare ID list
+Quick startのBLAST検索でヒットしたすべての配列のIDを1行１ID、テキストファイルに保存。数が少ない場合は人間が入力してもよいが、BLAST結果のタブ区切りフォーマット(format6)ファイルからIDの列のみを抽出する方がミスも防げて良い。
+(ex) BLAST結果がformat6で、out.bl6.txtの名前で保存されていた場合。
+
 
 ## ex6-5: retrieve a partial sequence
 
