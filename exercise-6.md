@@ -34,12 +34,13 @@ $ grep -i Ubx  data_pre/dmel-all-translation-r6.13.fasta
 ```
 Ubx の文字列を含む行が6行みつかるはず。（スプライシングバリアント）。今回はUbx-PAの配列を取得する。（複数まとめて取得する方法はex6-2,3を参照のこと）。Ubx-PAのIDはFBpp0082793であることがわかったので、
 
-```
+```sh
 $ makeblastdb -in dmel-all-translation-r6.13.fasta -dbtype prot -parse_seqids
 #(１回だけやればよい。すでにBLASTDBができている場合は不要)
 
 $ blastdbcmd -db dmel-all-translation-r6.13.fasta -entry FBpp0082793
 
+#(output)
 >FBpp0082793 type=protein; loc=3R:complement(join(16732698..16733463,16725256..16725306,16710562..16710612,16658772..16659073)); ID=FBpp0082793; name=Ubx-PA; parent=FBgn0003944,FBtr0083347; dbxref=FlyBase:FBpp0082793,FlyBase_Annotation_IDs:CG10388-PA,GB_protein:AAF55355.2,REFSEQ:NP_536752,GB_protein:AAF55355,FlyMine:FBpp0082793,modMine:FBpp0082793; MD5=145e6a371f77858d4b0e355a9fc9a9bb; length=389; release=r6.13; species=Dmel;
 MNSYFEQASGFYGHPHQATGMAMGSGGHHDQTASAAAAAYRGFPLSLGMSPYANHHLQRTTQDSPYDASITAACNKIYGD
 GAGAYKQDCLNIKADAVNGYKDIWNTGGSNGGGGGGGGGGGGGAGGTGGAGNANGGNAANANGQNNPAGGMPVRPSACTP
