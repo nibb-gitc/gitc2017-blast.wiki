@@ -150,4 +150,54 @@ loc=3R:complement(join(16732698..16733463,16725256..16725306,16710562..16710612,
 $blastdbcmd -db dmel-all-chromosome-r6.13.fasta -entry 3R -range 16732698-16733463 -strand minus
 ```
 
+## ex6-7: description 情報の取得
+
+BLASTのformat6/7の標準的な出力テーブルには、ヒットした遺伝子のIDのみが記録され、遺伝子名などのdescriptionの情報がなくて不便な事がある。blastdbcmdを使ってblastdbからdescription情報を引っ張ってくることができる。 
+
+問題：mouse_proteins.pep.fasta から「Q9CPX6」のdescriptionを取得せよ。
+
+```bash
+$blastdbcmd -db mouse_proteins.pep.fasta -entry Q9CPX6 -outfmt "%t"
+
+# => output
+Ubiquitin-like-conjugating enzyme ATG3 OS=Mus musculus GN=Atg3 PE=1 SV=1
+
+```
+-outfmt オプションは柔軟に書式をアレンジできる。どのような情報が取得できるかは-helpで確認できる。
+
+```
+-outfmt <String>
+   Output format, where the available format specifiers are:
+   		%f means sequence in FASTA format
+   		%s means sequence data (without defline)
+   		%a means accession
+   		%g means gi
+   		%o means ordinal id (OID)
+   		%i means sequence id
+   		%t means sequence title
+   		%l means sequence length
+   		%h means sequence hash value
+   		%T means taxid
+   		%X means leaf-node taxids
+   		%e means membership integer
+   		%L means common taxonomic name
+   		%C means common taxonomic names for leaf-node taxids
+   		%S means scientific name
+   		%N means scientific names for leaf-node taxids
+   		%B means BLAST name
+   		%K means taxonomic super kingdom
+   		%P means PIG
+   		%m means sequence masking data.
+   		   Masking data will be displayed as a series of 'N-M' values
+   		   separated by ';' or the word 'none' if none are available.
+   	If '%f' is specified, all other format specifiers are ignored.
+   	For every format except '%f', each line of output will correspond
+   	to a sequence.
+   Default = `%f'
+```
+例えば、IDもあわせて取得しセミコロンで区切って表示する場合は以下のようにする。
+```
+$blastdbcmd -db mouse_proteins.pep.fasta -entry Q9CPX6 -outfmt "%i; %t"
+```
+
 
