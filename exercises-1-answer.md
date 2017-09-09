@@ -69,22 +69,11 @@ megablast (default):
 dc-megablast
 <img src="https://github.com/nibb-gitc/gitc2017-blast/raw/master/wiki_images/dcmega.png" >
 
-***
 
-以下、未編集（Fri Sep  8 18:22:13 JST 2017）
-
-## ex 4-7: blastn: CRISPR off-target check
+## ex 1-7: blastn: CRISPR off-target check
 
 ```
 blastn -db dmel-all-chromosome-r6.13.fasta -query yCRISPR.fas  -task blastn -outfmt "6 std qseq sseq" -ungapped
-```
-
-
-## ex 1-2: mapping a PacBio read to a genome
-
-```
-makeblastdb -in buchnera.genome.fasta -dbtype nucl -parse_seqids
-blastn -query pacbio_example.fa -db buchnera.genome.fasta -outfmt 6  -evalue 1.0e-20 -soft_masking yes -task blastn
 ```
 
 ## ex 1-3: compare two closely related genome
@@ -92,3 +81,11 @@ blastn -query pacbio_example.fa -db buchnera.genome.fasta -outfmt 6  -evalue 1.0
 ```
 blastn -query buchnera_Mp.genome.fasta -db buchnera.genome.fasta -outfmt 6 -task dc-megablast -evalue 1.0e-20 | sort -k7,7n
 ```
+
+## ex 1-9: mapping a PacBio read to a genome
+
+```
+makeblastdb -in buchnera.genome.fasta -dbtype nucl -parse_seqids
+blastn -query pacbio_example.fa -db buchnera.genome.fasta -outfmt 6  -evalue 1.0e-20 -soft_masking yes -task blastn
+```
+
