@@ -108,4 +108,4 @@ Q1: BLASTの結果から、このPacBio read の塩基の正確性はおおよ�
 Q2: アライメントの結果から、pacbio readの特性について議論せよ。
 
 ***
-[[解答例|exercises_answers]]
+[[解答例|exercises-1_answer1]]
