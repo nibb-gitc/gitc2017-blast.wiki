@@ -79,11 +79,7 @@ $blastn -task megablast -subject seq1 -query seq2 -outfmt 6
 
 
 
-
-***
-以下、未編集 (Fri Sep  8 18:22:13 JST 2017)
-
-## ex 4-7: blastn: CRISPR off-target check
+## ex 1-7: blastn: CRISPR off-target check
 
 blastn応用例
 
@@ -92,31 +88,24 @@ blastn応用例
 * query: query: yCRISPR.fas
 * db: dmel-all-chromosome-r6.13.fasta
 
-## ex 4-3: compare two closely related genome
-
-（やや難）
+## ex 1-8: compare two closely related genome
 
 近縁な2つのバクテリアゲノムの全長をアライメントする。buchnera.genome.fasta はエンドウヒゲナガアブラムシの共生バクテリアの全長ゲノムである。buchnera_Mp.genome.fasta　はモモアカアブラムシの共生バクテリアの全長ゲノムである。この２つをアライメントせよ。
 
-Q1: 全体の何％がアライメントされたか？
+blastnの-taskオプションを変えて結果がどう変わるかもしらべてみよう。
 
-Q2: アラインされた部分では、average identityは？
 
-Q3: blastnの-taskオプションを変えて結果がどう変わるか。blastn以外のblastも使えないか考えてみよう。
-
-## ex 1-2: mapping a PacBio read to a genome
+## ex 1-9: mapping a PacBio read to a genome
 blastn の練習。バクテリア Buchnera aphidicola のゲノムを解読するために、一分子DNAシーケンサー PacBio　のロングリードの配列データを得た。pacbio_example.fa はその1つのリードである。ゲノムにマッピングせよ。
 
-ヒント：PacBioのリードは正確性が低いことで知られている。このことを念頭にオプションを設定するとよい。
+ヒント：PacBioのリードは正確性が低いことで知られている。このことを念頭にオプションを設定する必要がある。
 
 * query: pacbio_example.fa
 * db: buchnera.genome.fasta
 
 Q1: BLASTの結果から、このPacBio read の塩基の正確性はおおよそどれくらいといえるか。
 
-Q2: PacBio read の端から端までがgenomeにマップされているだろうか。リード長の何％がアラインされているだろうか。
-
-Q3: (option) アライメントを見て、pacbio readの特性について議論せよ。
+Q2: アライメントの結果から、pacbio readの特性について議論せよ。
 
 ***
 [[解答例|exercises_answers]]
