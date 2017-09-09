@@ -205,5 +205,20 @@ $blastdbcmd -db mouse_proteins.pep.fasta -entry Q9CPX6 -outfmt "%i; %t"
 
 問題：ex6-4 で得られた線虫のオートファジー遺伝子すべてのblast結果「ScATGgenes.vs.Cele.besthit.blast.fmt6」について、description 情報を取得し、最後の列に加えたタブ区切りテキストを生成せよ。
 
+ruby scriptの例
+[blast6_add_definition.rb] (script dirにも置いてある)
+```ruby
+inputf = ARGV[0] # blast6 standard format
+blastdb = ARGV[1] # blastdb
 
+File.open(inputf).each do |line|
+  ary = line.chomp.split(/\t/)
+  sid = ary[1]
+  cmd = %Q{blastdbcmd -entry #{sid} -db #{blastdb} -outfmt "%t" }
+  res = nil
+  IO.popen(cmd){|io| res = io.read}
+  defi = res.chomp.strip
+  puts [ary, defi].flatten.join("\t")
+end
+```
 
