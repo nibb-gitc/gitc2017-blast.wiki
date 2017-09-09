@@ -13,7 +13,84 @@
 
 ソラマメアブラムシ RNA-seq Trinity assembly => ORF prediction => translation したもの。今回はトレーニングコースの時間内に終わるように、その中から400遺伝子だけを抽出したものを用意した。
 
-## 戦略1: モデル生物　BLAST search
+
+## 戦略2: BLAST nr
+
+NCBI nr (non-redundant protein database) に対するBLAST検索を行う。
+
+* 1) NCBI nrに対するBLAST検索を行う。ただし、今回は計算済みのタブ区切りテキストを提供する。
+* 2) description line を取得する。
+* 3) トップヒットした配列の生物種とtaxonomy information を得る。
+
+戦略２の解析はnrデータベースが整備されているbias4で行うこと。
+
+### data
+
+今回はBLAST nr 解析済みのタブ区切りテキストを提供する。
+
+  * MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt7.txt
+
+MEGCR_proteins400.pep.fasta をNCBI nrに対すしてBLAST検索を行った結果。検索条件は、outfmt = 7; 各queryの検索につきトップ10ヒット。
+
+（注）data ディレクトリから漏れていることがわかったので、以下からダウンロードしてください。( https://github.com/nibb-gitc/gitc2016-blast/raw/master/data2/MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt7.txt.gz ) コマンドラインでのファイルのダウンロードは wget コマンドが便利。
+
+``` 
+wget [URL]
+```
+今回のケースでは、
+
+```
+wget --no-check-certificate https://github.com/nibb-gitc/gitc2016-blast/raw/master/data2/MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt7.txt.gz
+```
+
+### prep
+
+outfmt = 7 を6に変換しておく。
+
+```
+grep -v "^#" MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt7.txt  \
+  > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.txt
+```
+
+### Retrieve description line and tax information simultaneously
+
+```
+$cut -f 2 MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.txt > tmp.ids
+$blastdbcmd -target_only -db nr -entry_batch tmp.ids -outfmt "%i   %t      %T %S      %K" > tmp.ann
+```
+
+行がずれないように、wcで　tmp.ann とtmp.idsの行数が一致する事を確認しておく。（実践上は、スクリプトを書いて行のズレなどのエラーを防止するコードを入れておくほうがよい。）
+
+```
+paste MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.txt tmp.ann \
+  > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.ann.txt
+```
+
+Q1. 各queryベストヒットのみを抽出せよ。
+
+```
+ruby ../scripts/extract_bestHSP_blastfmt6.rb MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.ann.txt > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.ann.top.txt
+```
+
+Q2. トップヒットがBacteriaのものを抽出せよ。それらはコンタミかもしれない。
+
+Q3. D. melanogaster のみを使った解析とくらべて、アノテーションがついたコンティグはいくつ増えたか。
+
+Q4. トップヒットの生物種の数を集計をせよ
+
+```
+ cut -f 18 MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.ann.top.txt | sort | uniq -c
+      1 Acromyrmex echinatior
+    208 Acyrthosiphon pisum
+     16 Buchnera aphidicola
+      1 Buchnera aphidicola (Diuraphis noxia)
+     37 Diuraphis noxia
+      2 Hordeum vulgare subsp. vulgare
+      1 Pediculus humanus corporis
+      2 Sitobion avenae
+      1 Trachymyrmex zeteki
+```
+## 戦略2: モデル生物のホモログのアノテーション情報を利用する
 
 基本戦略：機能アノテーションが充実しているモデル生物を軸にアノテーションを行う。
 
@@ -164,80 +241,3 @@ M0021845_MEGCR01        FBpp0289196     70.126  713     164     3       85      
 ```
 
 done!
-
-## 2. 戦略2: BLAST nr
-
-NCBI nr (non-redundant protein database) に対するBLAST検索を行う。
-
-* 1) NCBI nrに対するBLAST検索を行う。ただし、今回は計算済みのタブ区切りテキストを提供する。
-* 2) description line を取得する。
-* 3) トップヒットした配列の生物種とtaxonomy information を得る。
-
-戦略２の解析はnrデータベースが整備されているbias4で行うこと。
-
-### data
-
-今回はBLAST nr 解析済みのタブ区切りテキストを提供する。
-
-  * MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt7.txt
-
-MEGCR_proteins400.pep.fasta をNCBI nrに対すしてBLAST検索を行った結果。検索条件は、outfmt = 7; 各queryの検索につきトップ10ヒット。
-
-（注）data ディレクトリから漏れていることがわかったので、以下からダウンロードしてください。( https://github.com/nibb-gitc/gitc2016-blast/raw/master/data2/MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt7.txt.gz ) コマンドラインでのファイルのダウンロードは wget コマンドが便利。
-
-``` 
-wget [URL]
-```
-今回のケースでは、
-
-```
-wget --no-check-certificate https://github.com/nibb-gitc/gitc2016-blast/raw/master/data2/MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt7.txt.gz
-```
-
-### prep
-
-outfmt = 7 を6に変換しておく。
-
-```
-grep -v "^#" MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt7.txt  \
-  > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.txt
-```
-
-### Retrieve description line and tax information simultaneously
-
-```
-$cut -f 2 MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.txt > tmp.ids
-$blastdbcmd -target_only -db nr -entry_batch tmp.ids -outfmt "%i   %t      %T %S      %K" > tmp.ann
-```
-
-行がずれないように、wcで　tmp.ann とtmp.idsの行数が一致する事を確認しておく。（実践上は、スクリプトを書いて行のズレなどのエラーを防止するコードを入れておくほうがよい。）
-
-```
-paste MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.txt tmp.ann \
-  > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.ann.txt
-```
-
-Q1. 各queryベストヒットのみを抽出せよ。
-
-```
-ruby ../scripts/extract_bestHSP_blastfmt6.rb MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.ann.txt > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.ann.top.txt
-```
-
-Q2. トップヒットがBacteriaのものを抽出せよ。それらはコンタミかもしれない。
-
-Q3. D. melanogaster のみを使った解析とくらべて、アノテーションがついたコンティグはいくつ増えたか。
-
-Q4. トップヒットの生物種の数を集計をせよ
-
-```
- cut -f 18 MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.ann.top.txt | sort | uniq -c
-      1 Acromyrmex echinatior
-    208 Acyrthosiphon pisum
-     16 Buchnera aphidicola
-      1 Buchnera aphidicola (Diuraphis noxia)
-     37 Diuraphis noxia
-      2 Hordeum vulgare subsp. vulgare
-      1 Pediculus humanus corporis
-      2 Sitobion avenae
-      1 Trachymyrmex zeteki
-```
