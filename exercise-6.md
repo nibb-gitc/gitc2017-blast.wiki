@@ -144,7 +144,7 @@ Ubx-PAのfasta fileのdefinitiona line を見ると、location情報が以下の
 ```
 loc=3R:complement(join(16732698..16733463,16725256..16725306,16710562..16710612,16658772..16659073))
 ```
-これはGenbankフォーマットでLocationを記すフォーマットである。complementは相補鎖、jointは複数の塩基のregionを切り出してつなげることを意味する。この場合、complement = minus鎖であること、第1エクソンは、最も座標の大きい　16732698..16733463　であることがわかる。
+これはGenbankフォーマットでLocationを記すフォーマットである。3R染色体に乗っている。complementは相補鎖、jointは複数の塩基のregionを切り出してつなげることを意味する。この場合、complement = minus鎖であること、第1エクソンは、最も座標の大きい　16732698..16733463　であることがわかる。
 
 ```
 $blastdbcmd -db dmel-all-chromosome-r6.13.fasta -entry 3R -range 16732698-16733463 -strand minus
