@@ -222,3 +222,20 @@ File.open(inputf).each do |line|
 end
 ```
 
+```sh
+ruby blast6_add_definition.rb ScATGgenes.vs.Cele.besthit.blast.fmt6 Cele.T00019.pep
+
+# => (output)
+sce:YGL180W	cel:CELE_Y60A3A.1	35.24	332	161	9	24	351	9	290	6e-46	 177	unc-51; Serine/threonine-protein kinase unc-51
+sce:YNR007C	cel:CELE_Y55F3AM.4	34.57	324	162	6	2	306	8	300	5e-42	 149	atg-3; Autophagy-related protein 3
+sce:YNL223W	cel:CELE_Y87G2A.3	28.52	298	148	10	68	333	60	324	2e-25	 108	atg-4.1; AuTophaGy (yeast Atg homolog)
+sce:YPL149W	cel:CELE_Y71G12B.12	20.81	298	188	12	3	282	4	271	0.008	36.6	atg-5; Autophagy protein 5
+sce:YHR171W	cel:CELE_M7.5	36.72	640	352	12	13	611	7	634	4e-128	 395	atg-7; AuTophaGy (yeast Atg homolog)
+sce:YBL078C	cel:CELE_C32D5.9	53.45	116	54	0	1	116	1	116	2e-41	 135	lgg-1; Protein lgg-1
+sce:YLL042C	cel:CELE_D2085.2	23.47	98	67	3	64	157	51	144	0.16	30.8	atg-10; AuTophaGy (yeast Atg homolog)
+sce:YPR049C	cel:CELE_W02B8.2	24.38	201	113	8	702	886	369	546	0.76	33.1	W02B8.2; Uncharacterized protein
+sce:YBR217W	cel:CELE_B0336.8	23.02	126	81	4	68	186	2	118	0.005	34.7	lgg-3; Ubiquitin-like protein ATG12
+sce:YBR128C	cel:CELE_K12F2.1	23.93	117	78	2	36	144	1293	1406	0.62	31.6	myo-3; Myosin-3
+sce:YMR159C	cel:CELE_F11H8.4	37.78	45	18	1	49	83	865	909	0.36	30.4	cyk-1; CYtoKinesis defect
+sce:YLR423C	cel:CELE_Y48B6A.6	35.59	59	38	0	228	286	593	651	0.005	38.5	efhd-1; EF HanD calcium binding protein
+```
