@@ -305,3 +305,18 @@ C4 Alignment:
 vulgar: nos-PA 0 402 . 3R 19157500 19159322 + 2081 M 157 471 S 0 1 5 0 2 I 0 539 3 0 2 S 1 2 M 156 468 5 0 2 I 0 69 3 0 2 M 88 264
 -- completed exonerate analysis
 ```
+
+## ex8-4 map protein onto genome (cross-species)
+
+新規にゲノムを決定した後、遺伝子モデルを構築する必要がある。近縁種の遺伝子モデルをマッピングすることは遺伝子モデリングに大変有用である。
+ここでは、仮にDrosophila属のゲノムを決定したとし、nos遺伝子を同定するために、D. melanogasterのタンパク質配列をゲノム（scaffold）にマッピングする。
+
+* file: query: Dmel_nos-PA.pep.fasta
+* file: genome: dvir_genome_scaffold_13047.fasta (簡単のためあらかじめヒットを確認してあるscaffoldを1本だけ選んである)
+
+```
+exonerate --model protein2genome --bestn 1 Dmel_nos-PA.pep.fasta  dvir_genome_scaffold_13047.fasta
+```
+
+cross-species の比較の場合、保存性の低い部分は当然アラインされない。その点を確認せよ。
+
