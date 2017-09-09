@@ -42,6 +42,32 @@ tblastn -query Ec_dnak.pep.fasta -db buchnera.genome.fasta
 blastn -query NC_011137.1_neanderthal_mt.fast -subject NC_012920.1_human_mt.fasta 
 ```
 
+## ex1-6: BLASTN -task option
+
+肺炎クラミジア Chlamydophila pneumoniae のCWL029株と、GPIC株のゲノム全長を比較しなさい。-task で　megablast (default) , blastn, dc-megablast を指定したときで結果がどのように変わるだろうか。
+
+* Seq1: CpneCWL029.NC_000922.uc.genome.fa
+* Seq2: CpneGPIC.AE015925.uc.genome.fa
+
+```
+$blastn -task megablast -subject seq1 -query seq2 -outfmt 6
+```
+`-task` を blastn, dc-megablast に変えてみよう。ここではそれぞれ以下の３つの名前で結果ファイルを保存したとする。
+
+* Cpne_compare_megablast.fmt6
+* Cpne_compare_blastn.fmt6
+* Cpne_compare_dc-megablast.fmt6
+
+`-task` によって結果はどのように異るか？
+blastn:
+<img src="https://github.com/nibb-gitc/gitc2017-blast/raw/master/wiki_images/blastn.png" >
+
+megablast (default):
+<img src="https://github.com/nibb-gitc/gitc2017-blast/raw/master/wiki_images/mega.png" >
+
+dc-megablast
+<img src="https://github.com/nibb-gitc/gitc2017-blast/raw/master/wiki_images/dcmega.png" >
+
 ***
 
 以下、未編集（Fri Sep  8 18:22:13 JST 2017）
