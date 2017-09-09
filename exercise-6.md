@@ -99,8 +99,6 @@ $makeblastdb -in Cele.T00019.pep  -dbtype prot -parse_seqids
 $blastp -query ../data_pre/ScATGgenes.aa.fasta -db Cele.T00019.pep -outfmt 6 -max_target_seqs 1 > ScATGgenes.vs.Cele.besthit.blast.fmt6
 
 #=> output [ScATGgenes.vs.Cele.besthit.blast.fmt6]
-
-```
 sce:YGL180W	cel:CELE_Y60A3A.1	35.24	332	161	9	24	351	9	290	6e-46	 177
 sce:YNR007C	cel:CELE_Y55F3AM.4	34.57	324	162	6	2	306	8	300	5e-42	 149
 sce:YNL223W	cel:CELE_Y87G2A.3	28.52	298	148	10	68	333	60	324	2e-25	 108
