@@ -151,3 +151,157 @@ vulgar: nos-PA 0 1206 + 3R 19157500 19159322 + 6024 M 472 472 5 0 2 I 0 539 3 0 
 exonerate --model est2genome --bestn 1 --showtargetgff yes  dsx_NM_169202.1.fasta dmel-all-chromosome-r6.13.fasta
 exonerate --model est2genome --bestn 1 --showtargetgff yes  ddsx_NM_001300291.1.fasta dmel-all-chromosome-r6.13.fasta
 ```
+
+## ex8-3: map protein onto genome using exonerate
+
+Intron/exon構造を考慮してtranscriptをゲノムにマッピングする。（BLASTでは不可能なdonor/acceptor siteのGU/AGルールを考慮するマッピングソフトウェアが必要）
+
+Exonerate を使う
+
+キイロショウジョウバエのnos遺伝子のタンパク質の配列が手元にある。ゲノムにマッピングせよ。
+
+* file: query: Dmel_nos-PA.pep.fasta
+* file: db: dmel-all-chromosome-r6.13.fasta
+* program: exonerate
+
+```
+exonerate --model protein2genome --bestn 1 Dmel_nos-PA.pep.fasta dmel-all-chromosome-r6.13.fasta
+```
+modelオプションで protein2genome を指定するのがポイント。
+
+queryはex8-1のORFを翻訳したものであるから、mapping結果はex8-1と同一のexon/intron構造を反映したものになっているはずである。確認してみよう。
+
+Result
+```
+C4 Alignment:
+------------
+         Query: nos-PA type=CDS; loc=3R:join(19157501..19157972,19158516..19158985,19159059..19159322); name=nos-RA; dbxref=FlyBase:FBpp0083146,FlyBase_Annotation_IDs:CG5637-PA,REFSEQ:NP_476658,GB_protein:AAF55641,UniProt/Swiss-Prot:P25724,FlyMine:FBpp0083146,modMine:FBpp0083146; MD5=7d39eb2e0e327b4742a7a90398f86fca; length=1206; parent=FBgn0002962,FBtr0083732; release=r6.13; species=Dmel;
+        Target: 3R type=golden_path_region; loc=3R:1..32079331; ID=3R; dbxref=GB:AE014297,GB:AE014297,REFSEQ:NT_033777; MD5=420540d26d86fbf14185d2f2d68af9c4; length=32079331; release=r6.13; species=Dmel;
+         Model: protein2genome:local
+     Raw score: 2081
+   Query range: 0 -> 402
+  Target range: 19157500 -> 19159322
+
+        1 : MetPheArgSerAsnLeuGluGlySerGlyAlaAlaAlaValGlyValAlaAsn :       18
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            MetPheArgSerAsnLeuGluGlySerGlyAlaAlaAlaValGlyValAlaAsn
+ 19157501 : ATGTTCCGCAGCAACTTGGAGGGCAGTGGCGCAGCAGCAGTAGGTGTTGCAAAT : 19157552
+
+       19 : ProProSerLeuAlaGlnSerGlyLysIlePheGlnLeuGlnAspAsnPheSer :       36
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            ProProSerLeuAlaGlnSerGlyLysIlePheGlnLeuGlnAspAsnPheSer
+ 19157553 : CCCCCCTCGTTGGCTCAGTCTGGAAAGATTTTCCAATTGCAGGATAACTTTTCT : 19157606
+
+       37 : AlaPheHisAlaArgGlyGlyLeuAsnIleLeuGlyLeuGlnAspMetTyrLeu :       54
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            AlaPheHisAlaArgGlyGlyLeuAsnIleLeuGlyLeuGlnAspMetTyrLeu
+ 19157607 : GCTTTTCACGCCAGAGGAGGGCTCAACATTCTGGGCCTGCAGGACATGTATTTG : 19157660
+
+       55 : AspThrSerGlyAlaAsnSerSerAlaThrLeuSerProProIleThrProVal :       72
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            AspThrSerGlyAlaAsnSerSerAlaThrLeuSerProProIleThrProVal
+ 19157661 : GATACCAGTGGGGCCAACTCGTCGGCCACTTTGAGTCCGCCCATTACGCCGGTG : 19157714
+
+       73 : ThrProAspProSerThrSerAlaGlnSerThrHisPheProPheLeuAlaAsp :       90
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            ThrProAspProSerThrSerAlaGlnSerThrHisPheProPheLeuAlaAsp
+ 19157715 : ACCCCTGACCCGTCGACGTCTGCGCAGTCGACGCACTTCCCTTTTCTGGCCGAC : 19157768
+
+       91 : SerAlaAlaThrAlaAsnSerLeuLeuMetGlnArgGlnTyrHisTyrHisLeu :      108
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            SerAlaAlaThrAlaAsnSerLeuLeuMetGlnArgGlnTyrHisTyrHisLeu
+ 19157769 : AGCGCAGCCACCGCCAATTCGCTCCTTATGCAGCGACAGTACCACTACCACTTG : 19157822
+
+      109 : LeuLeuGlnGlnGlnGlnGlnLeuAlaMetAlaGlnHisGlnLeuAlaLeuAla :      126
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            LeuLeuGlnGlnGlnGlnGlnLeuAlaMetAlaGlnHisGlnLeuAlaLeuAla
+ 19157823 : CTGCTCCAGCAGCAGCAGCAACTGGCCATGGCGCAGCACCAATTGGCGCTGGCT : 19157876
+
+      127 : AlaSerAlaAlaAlaAlaSerAlaSerHisGlnGlnThrAspGluIleAlaArg :      144
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            AlaSerAlaAlaAlaAlaSerAlaSerHisGlnGlnThrAspGluIleAlaArg
+ 19157877 : GCATCAGCGGCAGCGGCTAGTGCGAGTCACCAGCAAACGGACGAGATTGCGCGA : 19157930
+
+      145 : SerLeuLysIlePheAlaGlnValThrThrGlyAlaAla{G}  >>>> Targe :      158
+            |||||||||||||||||||||||||||||||||||||||{|}
+            SerLeuLysIlePheAlaGlnValThrThrGlyAlaAla{G}++
+ 19157931 : TCCTTGAAAATCTTTGCGCAGGTGACGACGGGCGCAGCA{G}gt.......... : 19157975
+
+      159 : t Intron 1 >>>>  {lu}AsnAlaAlaGlySerMetGlnAspValMetGln :      169
+            543 bp           {||}|||||||||||||||||||||||||||||||||
+                           ++{lu}AsnAlaAlaGlySerMetGlnAspValMetGln
+ 19157976 : ...............ag{AA}AATGCGGCTGGCTCGATGCAGGATGTGATGCAG : 19158548
+
+      170 : GluPheAlaThrAsnGlyTyrAlaSerAspAspLeuGlyArgMetSerTyrGly :      187
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            GluPheAlaThrAsnGlyTyrAlaSerAspAspLeuGlyArgMetSerTyrGly
+ 19158549 : GAGTTCGCGACCAATGGCTATGCCAGCGATGATCTCGGTCGCATGTCCTACGGG : 19158602
+
+      188 : SerAlaProProGlnValGlnMetProProGlnGlnGlnHisGlnGlnGlnGln :      205
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            SerAlaProProGlnValGlnMetProProGlnGlnGlnHisGlnGlnGlnGln
+ 19158603 : AGTGCTCCGCCACAGGTGCAAATGCCACCGCAGCAGCAGCATCAGCAACAGCAG : 19158656
+
+      206 : GlyLeuHisLeuProLeuGlyArgAsnProAlaGlnLeuGlnThrAsnGlyGly :      223
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            GlyLeuHisLeuProLeuGlyArgAsnProAlaGlnLeuGlnThrAsnGlyGly
+ 19158657 : GGGCTGCACCTGCCACTGGGCCGCAATCCTGCCCAGCTGCAGACCAATGGCGGC : 19158710
+
+      224 : AsnLeuMetProIleProLeuAlaThrHisTrpLeuAsnAsnTyrArgGluHis :      241
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            AsnLeuMetProIleProLeuAlaThrHisTrpLeuAsnAsnTyrArgGluHis
+ 19158711 : AACTTAATGCCCATTCCACTCGCCACCCACTGGCTGAACAACTACCGGGAGCAT : 19158764
+
+      242 : LeuAsnAsnValTrpArgAsnMetSerTyrIleProAlaAlaProAsnThrMet :      259
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            LeuAsnAsnValTrpArgAsnMetSerTyrIleProAlaAlaProAsnThrMet
+ 19158765 : CTGAACAACGTGTGGCGAAACATGTCGTATATACCAGCCGCTCCCAATACAATG : 19158818
+
+      260 : GlyLeuGlnAlaGlnThrAlaAlaThrValSerThrAsnLeuGlyValGlyMet :      277
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            GlyLeuGlnAlaGlnThrAlaAlaThrValSerThrAsnLeuGlyValGlyMet
+ 19158819 : GGTTTGCAGGCCCAAACAGCGGCCACTGTGTCCACCAATCTCGGCGTGGGAATG : 19158872
+
+      278 : GlyLeuGlyLeuProValGlnGlyGluGlnLeuArgGlyAlaSerAsnSerSer :      295
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            GlyLeuGlyLeuProValGlnGlyGluGlnLeuArgGlyAlaSerAsnSerSer
+ 19158873 : GGTCTGGGATTGCCCGTGCAGGGCGAACAGCTGCGCGGAGCTTCCAATTCCAGT : 19158926
+
+      296 : AsnAsnAsnAsnAsnAsnAsnLysValTyrLysArgTyrAsnSerLysAlaLys :      313
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            AsnAsnAsnAsnAsnAsnAsnLysValTyrLysArgTyrAsnSerLysAlaLys
+ 19158927 : AACAATAATAACAACAACAACAAGGTGTACAAGCGTTACAACAGCAAGGCCAAA : 19158980
+
+      314 : Glu  >>>> Target Intron 2 >>>>  IleSerArgHisCysValPheC :      322
+            |||            73 bp            ||||||||||||||||||||||
+            Glu++                         ++IleSerArgHisCysValPheC
+ 19158981 : GAGgt.........................agATCAGCCGCCACTGCGTCTTTT : 19159080
+
+      323 : ysGluAsnAsnAsnGluProGluAlaValIleAsnSerHisSerValArgAspA :      340
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            ysGluAsnAsnAsnGluProGluAlaValIleAsnSerHisSerValArgAspA
+ 19159081 : GTGAGAATAACAACGAACCAGAGGCGGTTATCAATAGCCACTCAGTGCGAGATA : 19159134
+
+      341 : snPheAsnArgValLeuCysProLysLeuArgThrTyrValCysProIleCysG :      358
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            snPheAsnArgValLeuCysProLysLeuArgThrTyrValCysProIleCysG
+ 19159135 : ACTTTAACCGAGTGCTGTGCCCCAAACTACGCACCTACGTGTGCCCCATCTGCG : 19159188
+
+      359 : lyAlaSerGlyAspSerAlaHisThrIleLysTyrCysProLysLysProIleI :      376
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            lyAlaSerGlyAspSerAlaHisThrIleLysTyrCysProLysLysProIleI
+ 19159189 : GGGCATCTGGGGACTCGGCGCACACGATTAAGTACTGCCCCAAGAAGCCGATCA : 19159242
+
+      377 : leThrMetGluAspAlaIleLysAlaGluSerPheArgLeuAlaLysSerSerT :      394
+            ||||||||||||||||||||||||||||||||||||||||||||||||||||||
+            leThrMetGluAspAlaIleLysAlaGluSerPheArgLeuAlaLysSerSerT
+ 19159243 : TCACCATGGAGGATGCGATCAAGGCGGAATCGTTCCGCCTAGCCAAGAGCAGTT : 19159296
+
+      395 : yrTyrLysGlnGlnMetLysVal*** :      402
+            ||||||||||||||||||||||||||
+            yrTyrLysGlnGlnMetLysVal***
+ 19159297 : ACTACAAGCAACAGATGAAGGTTTAG : 19159322
+
+vulgar: nos-PA 0 402 . 3R 19157500 19159322 + 2081 M 157 471 S 0 1 5 0 2 I 0 539 3 0 2 S 1 2 M 156 468 5 0 2 I 0 69 3 0 2 M 88 264
+-- completed exonerate analysis
+```
