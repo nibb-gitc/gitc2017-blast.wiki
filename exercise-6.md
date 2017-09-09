@@ -90,9 +90,42 @@ $blastdbcmd -entry_batch idlist.txt -db mouse_proteins.pep.fasta
 
 ## ex6-4: retrieve multiple entries
 
-Prepare ID list
-Quick startのBLAST検索でヒットしたすべての配列のIDを1行１ID、テキストファイルに保存。数が少ない場合は人間が入力してもよいが、BLAST結果のタブ区切りフォーマット(format6)ファイルからIDの列のみを抽出する方がミスも防げて良い。
-(ex) BLAST結果がformat6で、out.bl6.txtの名前で保存されていた場合。
+ex1-2のデータを使う。ex1-2 Q1では酵母のオートファジー遺伝子をもとに、線虫の遺伝子をオートファジーオーソログを同定した。これらの線虫のオートファジー遺伝子の配列を取得せよ
+
+Ortholog identification
+
+```
+$makeblastdb -in Cele.T00019.pep  -dbtype prot -parse_seqids
+$blastp -query ../data_pre/ScATGgenes.aa.fasta -db Cele.T00019.pep -outfmt 6 -max_target_seqs 1 > ScATGgenes.vs.Cele.besthit.blast.fmt6
+
+#=> output [ScATGgenes.vs.Cele.besthit.blast.fmt6]
+
+```
+sce:YGL180W	cel:CELE_Y60A3A.1	35.24	332	161	9	24	351	9	290	6e-46	 177
+sce:YNR007C	cel:CELE_Y55F3AM.4	34.57	324	162	6	2	306	8	300	5e-42	 149
+sce:YNL223W	cel:CELE_Y87G2A.3	28.52	298	148	10	68	333	60	324	2e-25	 108
+sce:YPL149W	cel:CELE_Y71G12B.12	20.81	298	188	12	3	282	4	271	0.008	36.6
+sce:YHR171W	cel:CELE_M7.5	36.72	640	352	12	13	611	7	634	4e-128	 395
+sce:YBL078C	cel:CELE_C32D5.9	53.45	116	54	0	1	116	1	116	2e-41	 135
+sce:YLL042C	cel:CELE_D2085.2	23.47	98	67	3	64	157	51	144	0.16	30.8
+sce:YPR049C	cel:CELE_W02B8.2	24.38	201	113	8	702	886	369	546	0.76	33.1
+sce:YBR217W	cel:CELE_B0336.8	23.02	126	81	4	68	186	2	118	0.005	34.7
+sce:YBR128C	cel:CELE_K12F2.1	23.93	117	78	2	36	144	1293	1406	0.62	31.6
+sce:YMR159C	cel:CELE_F11H8.4	37.78	45	18	1	49	83	865	909	0.36	30.4
+sce:YLR423C	cel:CELE_Y48B6A.6	35.59	59	38	0	228	286	593	651	0.005	38.5
+```
+
+Create ID list file
+
+マニュアルでコピペしても良いが、ヒューマンエラーを防ぐために、コマンドを使って生成したほうが良い。線虫のIDは2列目なので、
+
+```
+$cut -f 2 ScATGgenes.vs.Cele.besthit.blast.fmt6 > Cele_idlist.txt
+```
+```
+blastdbcmd -entry_batch Cele_idlist.txt -db Cele.T00019.pep > Cele_ATGgenes.pep.fasta
+```
+
 
 
 ## ex6-5: retrieve a partial sequence
