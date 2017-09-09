@@ -50,3 +50,7 @@ ruby blast6_to_rplot2.rb CpneCWL029.vs.CpneGPIC.blast.out.fmt6 \
 
 ```
 <img src="https://github.com/nibb-gitc/gitc2017-blast/raw/master/wiki_images/blast6_to_rplot2.img1.png" width="400">
+
+## ex5-3
+
+ex1-8で解析した、buchnera.genome.fasta と、buchnera_Mp.genome.fasta　のアライメントを可視化しよう。
