@@ -239,3 +239,26 @@ sce:YBR128C	cel:CELE_K12F2.1	23.93	117	78	2	36	144	1293	1406	0.62	31.6	myo-3; My
 sce:YMR159C	cel:CELE_F11H8.4	37.78	45	18	1	49	83	865	909	0.36	30.4	cyk-1; CYtoKinesis defect
 sce:YLR423C	cel:CELE_Y48B6A.6	35.59	59	38	0	228	286	593	651	0.005	38.5	efhd-1; EF HanD calcium binding protein
 ```
+
+## ex6-9: NCBI BLAST DBからのdescription 情報の取得
+
+NCBI純正のBLASTデータベース(nr, ntなど)であれば、taxonomy 情報も取得できる。
+
+問題：Quick startのBLAST検索でトップヒットだった、「Q9CPX6」のtaxonomy情報を取得する。（Q9CPX6はNCBI nrに含まれる）
+
+### Setup nr/nt database and taxonomy
+
+（基生研のbias4をはじめ共用計算機にはサーバー側で1-3の設定が完了している事が多いので、通常ユーザーがこの作業をする必要はない。）
+
+1. NCBIのFTPサイト (ftp://ftp.ncbi.nlm.nih.gov/blast/db/) からpre-formated nr（もしくはnt）DBの圧縮ファイルをダウンロードし解凍する。
+2. 同じくNCBIのFTPサイトから、taxdb.tar.gzをダウンロードし解凍する。nr (or nt)と同じディレクトリに保存。
+3. [optional] 環境変数 BLASTDB に上記ディレクトリを指定する。
+
+### Retrieve taxonomy information
+
+```sh
+$blastdbcmd -db nr -entry Q9CPX6 -outfmt "%i; %T; %S; %L; %K" -target_only
+
+#=>output
+Q9CPX6.1; 10090; Mus musculus; house mouse; Eukaryota
+```
