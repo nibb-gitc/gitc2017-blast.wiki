@@ -124,11 +124,30 @@ $cut -f 2 ScATGgenes.vs.Cele.besthit.blast.fmt6 > Cele_idlist.txt
 blastdbcmd -entry_batch Cele_idlist.txt -db Cele.T00019.pep > Cele_ATGgenes.pep.fasta
 ```
 
-
-
 ## ex6-5: retrieve a partial sequence
+
+問題：buchnera.genome.fasta　はバクテリアBuchnera aphidicola の全ゲノム配列である。dnaK遺伝子のORFはマイナス鎖の162206-164119にコードされている事がわかっている。この領域の配列を取得せよ。
+```
+$makeblastdb -in buchnera.genome.fasta  -dbtype nucl -parse_seqids
+$blastdbcmd -db buchnera.genome.fasta -entry buc -range 162206-164119 -strand minus
+```
+開始コドン、終止コドンを確認せよ。
+
+注）rangeの座標指定は、1-based offset（1塩基目を1と数える）。
+
 
 ## ex6-6: retrieve a partial sequence
 
+問題：ex6-2で取得した Ubx-PA 遺伝子の第1エクソンの塩基配列を取得しなさい。
+
+Ubx-PAのfasta fileのdefinitiona line を見ると、location情報が以下のように記されている。
+```
+loc=3R:complement(join(16732698..16733463,16725256..16725306,16710562..16710612,16658772..16659073))
+```
+これはGenbankフォーマットでLocationを記すフォーマットである。complementは相補鎖、jointは複数の塩基のregionを切り出してつなげることを意味する。この場合、complement = minus鎖であること、第1エクソンは、最も座標の大きい　16732698..16733463　であることがわかる。
+
+```
+$blastdbcmd -db dmel-all-chromosome-r6.13.fasta -entry 3R -range 16732698-16733463 -strand minus
+```
 
 
