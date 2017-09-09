@@ -199,5 +199,11 @@ Ubiquitin-like-conjugating enzyme ATG3 OS=Mus musculus GN=Atg3 PE=1 SV=1
 ```
 $blastdbcmd -db mouse_proteins.pep.fasta -entry Q9CPX6 -outfmt "%i; %t"
 ```
+(セミコロンでなく、タブ区切りで出力したい場合は、ctrl+v のあとに「tab」を入力する)
+
+## ex6-8: description 情報の取得
+
+問題：ex6-4 で得られた線虫のオートファジー遺伝子すべてのblast結果「ScATGgenes.vs.Cele.besthit.blast.fmt6」について、description 情報を取得し、最後の列に加えたタブ区切りテキストを生成せよ。
+
 
 
