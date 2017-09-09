@@ -59,6 +59,7 @@ $blastn -task megablast -subject seq1 -query seq2 -outfmt 6
 * Cpne_compare_dc-megablast.fmt6
 
 `-task` によって結果はどのように異るか？
+
 blastn:
 <img src="https://github.com/nibb-gitc/gitc2017-blast/raw/master/wiki_images/blastn.png" >
 
