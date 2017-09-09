@@ -49,9 +49,43 @@ PWMAIAGECPEDPTKSKIRSDLTQYGGISTDMGKRYSESLAGSLLPDWLGTNGLRRRGRQTYTRYQTLELEKEFHTNHYL
 TRRRRIEMAHALCLTERQIKIWFQNRRMKLKKEIQAIKELNEQEKQAQAQKAAAAAAAAAAVQGGHLDQ
 ```
 
-
 ## ex6-3: retrieve multiple entries
 
+問題：mouse_proteins.pep.fasta から山中ファクター4転写因子 Oct4 (Pou5f1), Sox2, cMyc, Klf4 の配列を取得せよ。それぞれのIDは以下の通り。
+
+* File: mouse_proteins.pep.fasta
+* Id information
+  * Oct4: G3UZG9_MOUSE, 
+  * Sox2: SOX2_MOUSE, 
+  * cMyc: MYC_MOUSE, 
+  * Klf4: KLF4_MOUSE
+
+解答例
+
+Build blast db
+
+```
+$makeblastdb -in mouse_proteins.pep.fasta -dbtype prot -parse_seqids
+#(１回だけでよい)
+```
+Retrieve sequence: method-1 -- -entry オプションの引数にIDをカンマ区切りで羅列する(spaces not allowed）
+
+```
+$blastdbcmd -entry G3UZG9_MOUSE,SOX2_MOUSE,MYC_MOUSE,KLF4_MOUSE -db mouse_proteins.pep.fasta
+```
+
+Retrieve sequence: method-2 -- 取得したいIDリストをファイルに保存。-entry_batch オプションの引数にそのファイル名を与える
+
+idlist.txt ファイルを作製し、以下を記入し保存。
+```
+G3UZG9_MOUSE
+SOX2_MOUSE
+MYC_MOUSE
+KLF4_MOUSE
+```
+```
+$blastdbcmd -entry_batch idlist.txt -db mouse_proteins.pep.fasta
+```
 
 
 ## ex6-4: retrieve multiple entries
