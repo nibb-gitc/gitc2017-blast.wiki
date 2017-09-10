@@ -76,7 +76,7 @@ dc-megablast
 blastn -db dmel-all-chromosome-r6.13.fasta -query yCRISPR.fas  -task blastn -outfmt "6 std qseq sseq" -ungapped
 ```
 
-## ex 1-3: compare two closely related genome
+## ex 1-8: compare two closely related genome
 
 ```
 blastn -query buchnera_Mp.genome.fasta -db buchnera.genome.fasta -outfmt 6 -task dc-megablast -evalue 1.0e-20 | sort -k7,7n
