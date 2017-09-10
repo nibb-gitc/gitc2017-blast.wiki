@@ -61,7 +61,7 @@ BLAST
 BLAST visualization
 
 * [kablammo](http://kablammo.wasmuthlab.org/)
-
+* [SequenceServer](http://www.sequenceserver.com/)
 
 Programing
 * [BioRuby] (http://bioruby.open-bio.org/)
