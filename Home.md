@@ -56,7 +56,12 @@ UNIX 環境の構築に関する資料
 ### Web links
 
 BLAST
-* 123
+* [NCBI BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi)
+
+BLAST visualization
+
+* [kablammo](http://kablammo.wasmuthlab.org/)
+
 
 Programing
 * [BioRuby] (http://bioruby.open-bio.org/)
