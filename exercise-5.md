@@ -65,6 +65,8 @@ XML format で出力し、それをKablammoにアップロード
 blastp -query ScATGgenes.aa.fasta -db Cele.T00019.pep –outfmt 5 \
    > out.xml 
 ```
+URL: http://kablammo.wasmuthlab.org/
+
 ## ex5-5: sequenceserver
 
 Sequenceserver をインストールし、線虫 C. elegans のタンパク質BLAST database を構築しよう。
