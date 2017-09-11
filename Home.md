@@ -25,6 +25,7 @@
 
 * [[練習問題１|exercise-1]]: BLAST基礎
 * [[実習手順３|exercise-3]]: クエリ配列を分割した並列BLAST実行
+* [[実習手順４|exercise-4]]: BLAST結果のテキスト処理
 * [[練習問題５|exercise-5]]: 可視化
 * [[練習問題６|exercise-6]]: BLASTDBの配列データベース機能
 * [[練習問題８|exercise-8]]: beyond BLAST
