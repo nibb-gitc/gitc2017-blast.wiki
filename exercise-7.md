@@ -18,7 +18,7 @@
 
     % ./slink.pl sce-spo.bbh2 > sce-spo.oclust
 
-  4. タイトルをつける
+  4. タイトルをつける。sce, spo 両方のタイトル行を含むファイルsce-spo.titを作成した上で、実習手順4(テキスト処理）のところで使った add_title.plを用いてタイトル行をジョインする。
 
     % grep –h ‘^>’ sce spo | sed ‘s/^>//’ | sed ‘s/ /<tab>/’ > sce-spo.tit
     % ./add_title.pl sce-spo.oclust sce-spo.tit > sce-spo.oclust_title
