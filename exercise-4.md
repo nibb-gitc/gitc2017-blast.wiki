@@ -12,7 +12,7 @@
 
     % perl get_tophit.pl sce-spo.blast > sce-spo.blasttop
 
-  3. 作成したsce-spo.blasttopに対して、先に作成しておいたspo.titをjoinするによって、タイトルを付ける
+  3. 作成したsce-spo.blasttopに対して、先に作成しておいたspo.titをジョインすることによって、タイトルを付加する。
 
     % ./add_title.pl sce-spo.blasttop spo.tit 2 > sce-spo.blasttop.addtit
  
