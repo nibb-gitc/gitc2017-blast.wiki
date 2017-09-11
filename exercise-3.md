@@ -1,4 +1,4 @@
-# 実習手順1: クエリ配列集合を分割して並列にBLAST実行する
+# 実習手順3: クエリ配列集合を分割して並列にBLAST実行する
 
 内山担当分の実習では、出芽酵母(Saccharomyces cerevisiae: sce)と分裂酵母(Schizosaccharomyces pombe: spo)のゲノムにコードされた全タンパク質配列の総当たり比較を題材として扱う。
 
