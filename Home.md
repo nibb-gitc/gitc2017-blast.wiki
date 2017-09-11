@@ -28,6 +28,7 @@
 * [[実習手順４|exercise-4]]: BLAST結果のテキスト処理
 * [[練習問題５|exercise-5]]: 可視化
 * [[練習問題６|exercise-6]]: BLASTDBの配列データベース機能
+* [[実習手順７|exercise-7]]: 双方向ベストヒットによるオーソログ解析
 * [[練習問題８|exercise-8]]: beyond BLAST
 
 * [[実戦演習１|case_study-1]]: 
