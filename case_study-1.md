@@ -28,7 +28,7 @@ NCBI nr (non-redundant protein database) に対するBLAST検索を行う。
 
 今回はBLAST nr 解析済みのタブ区切りテキストを提供する。
 
-  * MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt7.txt
+  * MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt7.2017.txt
 
 MEGCR_proteins400.pep.fasta をNCBI nrに対すしてBLAST検索を行った結果。検索条件は、outfmt = 7; 各queryの検索につきトップ10ヒット。
 
@@ -38,38 +38,40 @@ MEGCR_proteins400.pep.fasta をNCBI nrに対すしてBLAST検索を行った結�
 outfmt = 7 を6に変換しておく。
 
 ```
-grep -v "^#" MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt7.txt  \
-  > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.txt
+grep -v "^#" MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt7.2017.txt  \
+  > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.2017.txt
 ```
+
+各queryベストヒットのみを抽出する。
+
+```
+ruby scripts/extract_bestHSP_blastfmt6.rb MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.2017.txt > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top
+```
+
 
 ### Retrieve description line and tax information simultaneously
 
 ```
-$cut -f 2 MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.txt > tmp.ids
+$cut -f 2 MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top > tmp.ids
 $blastdbcmd -target_only -db nr -entry_batch tmp.ids -outfmt "%i   %t      %T %S      %K" > tmp.ann
 ```
 
 行がずれないように、wcで　tmp.ann とtmp.idsの行数が一致する事を確認しておく。（実践上は、スクリプトを書いて行のズレなどのエラーを防止するコードを入れておくほうがよい。）
 
 ```
-paste MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.txt tmp.ann \
-  > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.ann.txt
+paste MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top tmp.ann \
+  > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top.ann
 ```
+これでアノテーション情報つきBLAST result table 完成
 
-Q1. 各queryベストヒットのみを抽出せよ。
+less 等で中身を確認しよう。
 
-```
-ruby ../scripts/extract_bestHSP_blastfmt6.rb MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.ann.txt > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.ann.top.txt
-```
+Q1. トップヒットがBacteriaのものを抽出せよ。それらはコンタミかもしれない。
 
-Q2. トップヒットがBacteriaのものを抽出せよ。それらはコンタミかもしれない。
-
-Q3. D. melanogaster のみを使った解析とくらべて、アノテーションがついたコンティグはいくつ増えたか。
-
-Q4. トップヒットの生物種の数を集計をせよ
+Q2. トップヒットの生物種の数を集計をせよ
 
 ```
- cut -f 18 MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.ann.top.txt | sort | uniq -c
+ cut -f 16 MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.ann.top.txt | sort | uniq -c
       1 Acromyrmex echinatior
     208 Acyrthosiphon pisum
      16 Buchnera aphidicola
@@ -80,6 +82,8 @@ Q4. トップヒットの生物種の数を集計をせよ
       2 Sitobion avenae
       1 Trachymyrmex zeteki
 ```
+ちなみに上は1年前の結果。
+
 ## 戦略2: モデル生物のホモログのアノテーション情報を利用する
 
 基本戦略：機能アノテーションが充実しているモデル生物を軸にアノテーションを行う。
