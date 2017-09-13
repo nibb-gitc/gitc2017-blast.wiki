@@ -61,7 +61,7 @@ UNIX 環境の構築に関する資料
 BLAST
 * [NCBI BLAST Home](https://blast.ncbi.nlm.nih.gov/Blast.cgi)
 * [BLAST Command Line Applications User Manual](https://www.ncbi.nlm.nih.gov/books/NBK279671/)
-* [The Developer's Guide to BLAST]https://github.com/elucify/blast-docs/wiki
+* [The Developer's Guide to BLAST](https://github.com/elucify/blast-docs/wiki)
 
 BLAST visualization
 
