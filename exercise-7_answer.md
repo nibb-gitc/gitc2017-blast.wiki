@@ -31,3 +31,12 @@
                 print $line,"\n";
         }
     }
+
+## 補足演習2 解答
+
+  find_n2n.pl を実行した後、1対1関係のオーソログループ数を数える。
+
+    % find_n2n.pl sce-spo.oclust | grep '<tab>1<tab>1' |wc
+
+  ただし、\<tab\> は Control-v のあと tab キーを押す。
+　結果は 2434 行となる。
