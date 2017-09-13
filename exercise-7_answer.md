@@ -1,15 +1,19 @@
 ## 補足演習1 解答
 
-  1-1) ローカルの計算機で直接実行する場合は以下を実行
+  1) 練習問題 3 の補足演習で、クエリとデータベースを入れ替えた検索を行っていれば、sceに対するインデックスはすでに作成されている。行っていない場合は、makeblastdbで作成する。
+
+    % makeblastdb -in sce -dbtype prot -parse_seqids
+ 
+   a) ローカルの計算機で実行する場合は以下を実行（outfmt 6以下にqlenとslenを指定していることに注意）
 
     % blastp –db sce –query sce –outfmt “6 std qlen slen” –evalue 0.001 –num_threads 4 > sce-sce.blast
 
-  1-2) クラスタ計算機で実行する場合はqsub用のバッチファイルの変数設定の部分を以下のように編集してからサブミットする。結果はblastout_sce-sceディレクトリに格納されるので、それらをまとめてsce-sce.blastとして保存する。
+   b) クラスタ計算機で実行する場合は、すでにクエリファイルを分割したものがquery_sceの下にあるはずなので、qsub用のバッチファイルの変数設定の部分を以下のように編集してからサブミットする。結果はblastout_sce-sceディレクトリに格納されるので、それらをまとめてsce-sce.blastとして保存する。
 
-    DB=sce
-    SEQDIR=query_sce
-    OUTPUTDIR=blastout_sce-sce
-    OPTIONS=(-outfmt “6 std qlen slen” -evalue 0.001)
+      DB=sce
+      SEQDIR=query_sce
+      OUTPUTDIR=blastout_sce-sce
+      OPTIONS=(-outfmt “6 std qlen slen” -evalue 0.001)
 
   いずれの場合も、出力ファイルは、通常のformat 6のタブ区切り出力の後の13カラム目以降に、クエリの長さとサブジェクトの長さのカラムが加わっている。
 
