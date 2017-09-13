@@ -59,7 +59,9 @@ UNIX 環境の構築に関する資料
 ### Web links
 
 BLAST
-* [NCBI BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi)
+* [NCBI BLAST Home](https://blast.ncbi.nlm.nih.gov/Blast.cgi)
+* [BLAST Command Line Applications User Manual](https://www.ncbi.nlm.nih.gov/books/NBK279671/)
+* [The Developer's Guide to BLAST]https://github.com/elucify/blast-docs/wiki
 
 BLAST visualization
 
@@ -67,10 +69,10 @@ BLAST visualization
 * [SequenceServer](http://www.sequenceserver.com/)
 
 Programing
-* [BioRuby] (http://bioruby.open-bio.org/)
-* [BioPerl] (http://www.bioperl.org/wiki/Main_Page)
-* [BioPython] (http://biopython.org/wiki/Main_Page)
-* [R home] (http://cran.r-project.org/)
+* [BioRuby](http://bioruby.open-bio.org/)
+* [BioPerl](http://www.bioperl.org/wiki/Main_Page)
+* [BioPython](http://biopython.org/wiki/Main_Page)
+* [R home](http://cran.r-project.org/)
 * [R japanese Wiki] (http://www.okada.jp.org/RWiki/)
 
 
