@@ -8,7 +8,7 @@
 
   ただし、\<tab\> は Control-v を押した後でtabキーを押す。
 
-  2. 各クエリに対するトップヒットで、かつE-valueが10-5以下の場合のみを抽出するスクリプトを作成する。テンプレートとなるスクリプトとして、~/scriptsの下にfilter_blast.pl (Perl), filter_blast.rb (Ruby), filter_blast.py (Python)があるので、いずれかを選んで編集して作成してみよう。プログラミングに自信のない人は、テキストの「Perlによるスクリプト例」のスクリプトをそのままタイプして作成してもよい。作成したプログラムを実行して、トップヒットを抜き出した sce-spo.blasttop というファイルを作成しよう。
+  2. 各クエリに対するトップヒットで、かつE-valueが10-5以下の場合のみを抽出するスクリプトを作成する。テンプレートとなるスクリプトとして、~/scriptsの下にfilter_blast.pl (Perl), filter_blast.rb (Ruby), filter_blast.py (Python)があるので、いずれかを選んでget_tophit.pl (または.rb, .py) にコピーしてから編集して作成してみよう。プログラミングに自信のない人は、テキストの「Perlによるスクリプト例」のスクリプトをそのままタイプして作成してもよい。作成したプログラムを実行して、トップヒットを抜き出した sce-spo.blasttop というファイルを作成しよう。
 
     % perl get_tophit.pl sce-spo.blast > sce-spo.blasttop
 
