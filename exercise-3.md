@@ -35,7 +35,7 @@ bias4上も同様のディレクトリ構成になっている。上記と同様
 
   4. ジョブをサブミットする。キューとして、今回の実習向けに特別に設定されたblastキューを指定する(-q blast)。
 
-    bias4-login% qsub –q blast qsub.blast.sh
+    bias4-login% qsub –q blast qsub_blast.sh
 
   5. ジョブの実行状況をqstatで確認。ジョブが終了すると、何も表示されなくなる。
 
