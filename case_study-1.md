@@ -42,7 +42,7 @@ grep -v "^#" MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt7.2017.txt  \
   > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.2017.txt
 ```
 
-各queryベストヒットのみを抽出する。
+各queryベストヒットのみを抽出する。(rubyスクリプト　extract_bestHSP_blastfmt6.rb 　を用意してある。)
 
 ```
 ruby scripts/extract_bestHSP_blastfmt6.rb MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.2017.txt > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top
