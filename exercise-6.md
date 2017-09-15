@@ -30,7 +30,7 @@ FlyBase_Annotation_IDs:CG46283-PA,REFSEQ:NP_723899,GB_protein:AAF53438,UniProt/S
 のようになっており、IDはFBpp＋数字のフォーマットになっており、単純に Ubx をキーにして、配列を取得する事はできなさそうである。(lessなどで自ら確認せよ)。 ただ、fastaのdefinition line に様々なデータベースのID, name, accession number 情報が含まれてあり、name= のフォーマットで遺伝子名情報が記述されているようである。そこでdefinition lineの情報を使って、UbxのFBpp IDを明らかにし、それをキーにUbxの配列を取得せよ。
 
 ```
-$ grep -i Ubx  data_pre/dmel-all-translation-r6.13.fasta
+$ grep -i Ubx  dmel-all-translation-r6.13.fasta
 ```
 Ubx の文字列を含む行が6行みつかるはず。（スプライシングバリアント）。今回はUbx-PAの配列を取得する。（複数まとめて取得する方法はex6-2,3を参照のこと）。Ubx-PAのIDはFBpp0082793であることがわかったので、
 
