@@ -32,6 +32,28 @@ NCBI nr (non-redundant protein database) に対するBLAST検索を行う。
 
 MEGCR_proteins400.pep.fasta をNCBI nrに対すしてBLAST検索を行った結果。検索条件は、outfmt = 7; 各queryの検索につきトップ10ヒット。
 
+ちなみに、上記nr検索に使ったBLAST実行スクリプトは以下のとおり、
+
+```bash
+QUERY=%%YOUR_QUERY_FASTA%%
+DB=/bio/db/blast/db/nr
+OUTF=`basename $QUERY`.vs.nr.blast.fmt7.txt
+
+NCPU=8
+EVALUE=1.0e-4
+
+FORMAT="7 std"
+
+blastp -query $QUERY \
+-db  $DB \
+-evalue $EVALUE \
+-num_threads $NCPU \
+-soft_masking yes  \
+-seg yes \
+-outfmt "$FORMAT" \
+-max_target_seqs 10 \
+-out $OUTF \
+```
 
 ### prep
 
