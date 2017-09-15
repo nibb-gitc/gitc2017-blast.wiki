@@ -34,7 +34,7 @@
 * [[実戦演習１|case_study-1]]: BLASTによる遺伝子モデルの簡易機能アノテーション
 
 練習用のデータセット
-* 
+* [data](https://github.com/nibb-gitc/gitc2017-blast/tree/master/data)
 
 練習用のスクリプト
 * [scripts](https://github.com/nibb-gitc/gitc2017-blast/tree/master/scripts)
