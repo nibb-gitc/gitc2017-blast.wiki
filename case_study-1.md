@@ -56,12 +56,15 @@ $cut -f 2 MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top > tmp.ids
 $blastdbcmd -target_only -db nr -entry_batch tmp.ids -outfmt "%i   %t      %T %S      %K" > tmp.ann
 ```
 
-行がずれないように、wcで　tmp.ann とtmp.idsの行数が一致する事を確認しておく。（実践上は、スクリプトを書いて行のズレなどのエラーを防止するコードを入れておくほうがよい。）
-
+行がずれないように、wcで　tmp.ann とtmp.idsの行数が一致する事を確認しておく。
 ```
 paste MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top tmp.ann \
   > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top.ann
 ```
+
+（上ではpasteで2つのテーブルを結合したが、ID対応の整合性は自動でチェックされないなどミスが入り込む余地があることから、実践上は、スクリプトを書いてjoinするほうがよい。Perlを使う場合はテキストp.51を参照。）
+
+
 これでアノテーション情報つきBLAST result table 完成
 
 less 等で中身を確認しよう。
