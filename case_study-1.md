@@ -47,7 +47,7 @@ grep -v "^#" MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt7.2017.txt  \
 ```
 ruby scripts/extract_bestHSP_blastfmt6.rb MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.2017.txt > MEGCR_proteins400.pep.fasta.vs.nr.blast.fmt6.top
 ```
-
+（ベストヒットの抽出は、awkのワンライナーでも良い。テキストp.46参照）
 
 ### Retrieve description line and tax information simultaneously
 
