@@ -37,7 +37,7 @@
 * 
 
 練習用のスクリプト
-* 
+* [scripts](https://github.com/nibb-gitc/gitc2017-blast/tree/master/scripts)
 
 ### Errata
 
