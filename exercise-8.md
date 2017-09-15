@@ -164,6 +164,10 @@ Exonerate を使う
 * file: db: dmel-all-chromosome-r6.13.fasta
 * program: exonerate
 
+[Dmel_nos-PA.pep.fasta](https://github.com/nibb-gitc/gitc2017-blast/blob/master/tmp/Dmel_nos-PA.pep.fasta) の配列は[こちら](https://github.com/nibb-gitc/gitc2017-blast/blob/master/tmp/Dmel_nos-PA.pep.fasta)
+
+
+
 ```
 exonerate --model protein2genome --bestn 1 Dmel_nos-PA.pep.fasta dmel-all-chromosome-r6.13.fasta
 ```
